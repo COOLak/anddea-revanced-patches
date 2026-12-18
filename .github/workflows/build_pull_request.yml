@@ -1,10 +1,43 @@
 name: Build pull request
 
+run-name: "YouTube PR #${{ inputs.pr }}"
+
 on:
   workflow_dispatch:
-  pull_request:
-    branches:
-      - dev
+    inputs:
+      pr:
+        description: YouTube pull request
+        type: choice
+        required: true
+        options:
+          - "2003"
+          - "2004"
+          - "2005"
+          - "2006"
+          - "2007"
+          - "2008"
+          - "2009"
+          - "2010"
+          - "2011"
+          - "2012"
+          - "2013"
+          - "2014"
+          - "2015"
+          - "2016"
+          - "2017"
+          - "2018"
+          - "2019"
+          - "2020"
+          - "2021"
+          - "2022"
+          - "2023"
+          - "2024"
+          - "2025"
+          - "2026"
+          - "2027"
+          - "2028"
+          - "2029"
+          - "2030"
 
 permissions:
   contents: read
@@ -12,11 +45,13 @@ permissions:
 jobs:
   release:
     name: Build
-    if: github.repository_owner == 'anddea'
+    if: github.repository == 'COOLak/anddea-revanced-patches' && github.ref == 'refs/heads/codex/ci-dec19-yt'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ fromJSON('{"2003":"2b3263eed71db7dea09a1ca1766350abcd36ab3c","2004":"5e5a9b9e26d225e8c12e6484d3f144511d69dd56","2005":"80f9c81a027832aa074b92ccd7b4aace2fc69424","2006":"4182152bd0bc2dac482ae42f3271aeded9f64d9c","2007":"0bd721a71b89eff3b991be672bc210ed7c702ffd","2008":"0346abdb1a9d87d8687281c7ea6f2f0c6ab040d7","2009":"d382c97fb3cf8717447bd5b5dc567381297d1711","2010":"20875a6d74fa3e6aa2fb22acac619dc8844126ba","2011":"984df41248015250b3c1a5a9a01a79f0f59ea9a8","2012":"b3c2e8bc45a93a7dbbdb8518a28335b2d68facb4","2013":"fabae79d2ec1e09b3f9ea7eb264886040cb3e104","2014":"bfd2d48ca106809fe83fe526ba693c77a61d1e7f","2015":"47465fd1850bac3209ad71b68d7784d4c4248001","2016":"c2752d49f90ce9930542a0649937cd026d16c7ca","2017":"8d68628a9eb79c81e8867f454709d0cf169f1f77","2018":"3e57175a0d3fa7d40978cfb9bc7f6c80053f5c7f","2019":"6150e35a130566009c89a8529e73466de199719e","2020":"a2425b6856a0ce3d606232349d1e227b7320c993","2021":"9c7f39eebc60ea05109641c0970d9862cbad2611","2022":"67e46f9cfa14b755e55684ddff00d58ebbb3850f","2023":"6f41d71bca6c6846408d8efd993f48f1c347ca18","2024":"13e1cd069fcf195782a31077a45a7a6a57150836","2025":"47dbb6b5a823c3c85d42502643cc58f9c6bbeedf","2026":"2239a97bf26b8ef07dbf841c11840906ddc20109","2027":"a012824973b30c8f5bd9d17e016bb61a4c2a64ed","2028":"8c77d4b8bc9dc233f7433e812e128315b2ac1f96","2029":"0b0b23cb23ee04e962dd76e864e36a9ddafc1f0f","2030":"9c582316dbda1f0a52ab5a172c163150d50697c1"}')[inputs.pr] }}
 
       - name: Setup Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
